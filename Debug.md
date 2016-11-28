@@ -1,0 +1,1 @@
+node --debug-brk --expose_debug_as=v8debug
