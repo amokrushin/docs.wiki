@@ -8,4 +8,6 @@ ssh-add ~/.ssh/<key-file>
 
 # Attempts to ssh to GitHub
 ssh -T git@github.com
+
+git remote set-url origin git@github.com:USERNAME/REPOSITORY.git
 ```
