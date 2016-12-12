@@ -1,1 +1,2 @@
-du -hs <path> - dir size
+* `du` - disk usage
+  * `du -hs <path>` - dir size
