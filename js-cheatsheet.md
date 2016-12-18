@@ -1,3 +1,3 @@
 ```js
-const sortObjectKeys = obj => Object.keys(obj).sort().reduce((r, k) => (r[k] = obj[k], r), {});
+const sortObjectKeys = o => Object.keys(o).sort().reduce((r, k) => (r[k] = o[k], r), {});
 ```
