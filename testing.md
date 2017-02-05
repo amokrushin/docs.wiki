@@ -58,6 +58,7 @@ Links:
 * [grid](https://seleniumhq.github.io/docs/grid.html)
 * [selenium-standalone](https://github.com/vvo/selenium-standalone)
 * [journalctl howto](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs)
+* [grid console](http://localhost:4444/grid/console)
 
 
 ### Selenium grid node (local, Windows)
