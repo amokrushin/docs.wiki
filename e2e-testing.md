@@ -138,3 +138,11 @@ java ^
 #### Extra Internet Explorer configuration
 
 https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver#required-configuration
+
+
+#### PuTTY SSH Tunnels
+
+```
+Local, 4444 localhost:4444
+Remote, 5555 localhost:5555
+```
