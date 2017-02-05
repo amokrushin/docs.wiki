@@ -94,7 +94,7 @@ Links:
       "seleniumProtocol": "WebDriver"
     },
     {
-      "browserName": "ie",
+      "browserName": "internet explorer",
       "maxInstances": 1,
       "seleniumProtocol": "WebDriver"
     },
@@ -128,6 +128,7 @@ Links:
 java ^
 -Dwebdriver.chrome.driver=./bin/chromedriver.exe ^
 -Dwebdriver.gecko.driver=./bin/geckodriver.exe ^
+-Dwebdriver.ie.driver=./bin/IEDriverServer.exe ^
 -Dwebdriver.edge.driver=./bin/MicrosoftWebDriver.exe ^
 -jar selenium-server-standalone-3.0.1.jar ^
 -role node ^
