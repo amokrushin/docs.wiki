@@ -1,0 +1,138 @@
+https://github.com/vuejs-templates/webpack/blob/master/template/test/e2e/nightwatch.conf.js
+
+### npm modules
+
+* [nightwatch](https://github.com/nightwatchjs/nightwatch)
+* [selenium-server](https://github.com/eugeneware/selenium-server)
+* [node-chromedriver](https://github.com/giggio/node-chromedriver)
+* [selenium-webdriver](https://github.com/SeleniumHQ/selenium/tree/master/javascript/node/selenium-webdriver)
+
+# Selenium
+
+* [drivers](https://github.com/SeleniumHQ/selenium/tree/master/javascript/node/selenium-webdriver#installation)
+* [configuring the nodes by json](https://github.com/SeleniumHQ/selenium/wiki/Grid2#configuring-the-nodes-by-json)
+
+
+### Selenium grid hub (remote host)
+
+#### Install
+
+```bash
+sudo apt-get install openjdk-8-jre-headless
+sudo npm install selenium-standalone@latest -g 
+sudo selenium-standalone install
+
+sudo adduser selenium
+sudo nano /etc/systemd/system/selenium.hub.service
+```
+
+```
+[Unit]
+Description=Selenium Hub
+After=syslog.target network.target
+
+[Service]
+Type=simple
+User=selenium
+
+ExecStart=/usr/lib/node_modules/selenium-standalone/bin/selenium-standalone start -- -role hub
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable selenium.hub.service
+sudo systemctl start selenium.hub.service
+
+# view service status
+systemctl status selenium.hub.service
+
+# view service stdout
+sudo journalctl -u selenium.hub.service -f --no-pager
+```
+
+Links:
+* [grid](https://seleniumhq.github.io/docs/grid.html)
+* [selenium-standalone](https://github.com/vvo/selenium-standalone)
+* [journalctl howto](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs)
+
+
+### Selenium grid node (local, Windows)
+
+#### Directory structure
+```
+.
+└──selenium
+   ├──bin
+   |  ├──chromedriver.exe
+   |  ├──geckodriver.exe
+   |  ├──IEDriverServer.exe
+   |  └──MicrosoftWebDriver.exe
+   ├──nodeconfig.json
+   ├──selenium-server-standalone-3.0.1.jar
+   └──start.cmd
+```
+
+[Download](http://docs.seleniumhq.org/download/) `selenium-server-standalone-3.x.jar` and required browser drivers
+
+#### Sample `nodeconfig.json`
+```json
+{
+  "capabilities": [
+    {
+      "browserName": "firefox",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    },
+    {
+      "browserName": "chrome",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    },
+    {
+      "browserName": "ie",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    },
+    {
+      "browserName": "MicrosoftEdge",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    }
+  ],
+  "maxSession": 1,
+  "port": 5555,
+  "host": "127.0.0.1",
+  "hub": "http://localhost:4444",
+  "register": true,
+  "registerCycle": 5000,
+  "proxy": "org.openqa.grid.selenium.proxy.DefaultRemoteProxy",
+  "nodeStatusCheckTimeout": 5000,
+  "nodePolling": 5000,
+  "role": "node",
+  "unregisterIfStillDownAfter": 60000,
+  "downPollingLimit": 2,
+  "debug": false,
+  "servlets": [],
+  "withoutServlets": [],
+  "custom": {}
+}
+```
+
+#### Sample `start.cmd` file
+```cmd
+java ^
+-Dwebdriver.chrome.driver=./bin/chromedriver.exe ^
+-Dwebdriver.gecko.driver=./bin/geckodriver.exe ^
+-Dwebdriver.edge.driver=./bin/MicrosoftWebDriver.exe ^
+-jar selenium-server-standalone-3.0.1.jar ^
+-role node ^
+-nodeConfig nodeconfig.json
+```
+
+#### Extra Internet Explorer configuration
+
+https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver#required-configuration
