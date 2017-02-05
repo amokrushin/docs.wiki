@@ -137,7 +137,13 @@ java ^
 
 #### Extra Internet Explorer configuration
 
+https://github.com/nightwatchjs/nightwatch/wiki/Internet-Explorer-Setup
 https://github.com/SeleniumHQ/selenium/wiki/InternetExplorerDriver#required-configuration
+
+```
+reg add "Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BFCACHE" /t REG_DWORD /v "iexplore.exe" /d 0 /f
+reg add "HKLM\Software\Wow6432Node\Microsoft\Internet Explorer\Main\FeatureControl\FEATURE_BFCACHE" /t REG_DWORD /v "iexplore.exe" /d 0 /f
+```
 
 
 #### PuTTY SSH Tunnels
