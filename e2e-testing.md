@@ -163,3 +163,111 @@ reg add "HKLM\Software\Wow6432Node\Microsoft\Internet Explorer\Main\FeatureContr
 Local, 4444 localhost:4444
 Remote, 5555 localhost:5555
 ```
+
+## docker
+
+### host
+
+#### containers
+
+##### hwdsl2/ipsec-vpn-server
+
+```
+sudo docker run \
+    --name ipsec-vpn-server \
+    --env-file ~/vpn.env \
+    --restart=always \
+    --net="host" \
+    -v /lib/modules:/lib/modules:ro \
+    -d \
+    --privileged \
+    hwdsl2/ipsec-vpn-server
+```
+
+##### vpn.env
+
+```ini
+VPN_IPSEC_PSK=%randomly generated key, template [\w]{20,30}%
+VPN_USER=%USERNAME%
+VPN_PASSWORD=%randomly generated password, template [\w]{20,30}%
+```
+
+##### selenium/hub
+
+```
+sudo docker run \
+    --name selenium-hub \
+    --restart=always \
+    --net="host" \
+    -p 4444:4444/tcp \
+    -d \
+    selenium/hub:latest
+```
+
+#### firewall rules
+
+```
+sudo ufw allow proto udp from 192.168.24.0/24 to any port 4444
+```
+
+### PC
+
+#### Sample `start.cmd` file
+```
+set IFNAME=vpn-network-name
+FOR /F "tokens=1-2 delims= " %%a in ('netsh int ip show address "vpn-steelcar.ru" ^|find "IP"') do set IP=%%b
+
+java ^
+-Dwebdriver.chrome.driver=./bin/chromedriver.exe ^
+-Dwebdriver.gecko.driver=./bin/geckodriver.exe ^
+-Dwebdriver.ie.driver=./bin/IEDriverServer.exe ^
+-Dwebdriver.edge.driver=./bin/MicrosoftWebDriver.exe ^
+-jar selenium-server-standalone-3.0.1.jar ^
+-role node ^
+-nodeConfig nodeconfig.json ^
+-host %IP%
+-hub http://192.168.42.1:4444
+```
+
+#### Sample `nodeconfig.json`
+```json
+{
+  "hub": "http://192.168.42.1:4444",
+  "capabilities": [
+    {
+      "browserName": "firefox",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    },
+    {
+      "browserName": "chrome",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    },
+    {
+      "browserName": "internet explorer",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    },
+    {
+      "browserName": "MicrosoftEdge",
+      "maxInstances": 1,
+      "seleniumProtocol": "WebDriver"
+    }
+  ],
+  "maxSession": 1,
+  "port": 5555,
+  "register": true,
+  "registerCycle": 5000,
+  "proxy": "org.openqa.grid.selenium.proxy.DefaultRemoteProxy",
+  "nodeStatusCheckTimeout": 5000,
+  "nodePolling": 5000,
+  "role": "node",
+  "unregisterIfStillDownAfter": 60000,
+  "downPollingLimit": 2,
+  "debug": false,
+  "servlets": [],
+  "withoutServlets": [],
+  "custom": {}
+}
+```
