@@ -216,12 +216,12 @@ sudo ufw allow proto udp from 192.168.24.0/24 to any port 4444
 replace `vpn-connection-name` with real one
 
 ```
-set VPN_CONNECTION_NAME=vpn-connection-name
+set VPN_CONNECTION_NAME=vpn-steelcar.ru
 set GRID_HUB_PORT=4444
 set GRID_NODE_PORT=5555
 
 FOR /F "tokens=1-2 delims= " %%a in ('netsh int ip show address "%VPN_CONNECTION_NAME%" ^|find "IP"') do set GRID_NODE_IP=%%b
-FOR /F "tokens=1-4 delims=." %%a in ("%IP%") do set GRID_HUB_IP=%%a.%%b.%%c.1
+FOR /F "tokens=1-4 delims=." %%a in ("%GRID_NODE_IP%") do set GRID_HUB_IP=%%a.%%b.%%c.1
 
 java ^
 -Dwebdriver.chrome.driver=./bin/chromedriver.exe ^
