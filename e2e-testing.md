@@ -277,3 +277,5 @@ java ^
   "custom": {}
 }
 ```
+
+http://192.168.42.1:4444/grid/console
