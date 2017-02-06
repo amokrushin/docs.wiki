@@ -198,7 +198,6 @@ VPN_PASSWORD=%randomly generated password, template [\w]{20,30}%
 sudo docker run \
     --name selenium-hub \
     --restart=always \
-    --net="host" \
     -p 4444:4444/tcp \
     -d \
     selenium/hub:latest
