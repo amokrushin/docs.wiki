@@ -216,7 +216,7 @@ sudo ufw allow proto udp from 192.168.24.0/24 to any port 4444
 replace `vpn-connection-name` with real one
 
 ```
-set VPN_CONNECTION_NAME=vpn-steelcar.ru
+set VPN_CONNECTION_NAME=vpn-connection-name
 set GRID_HUB_PORT=4444
 set GRID_NODE_PORT=5555
 
