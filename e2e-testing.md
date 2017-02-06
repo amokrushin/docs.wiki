@@ -54,6 +54,17 @@ systemctl status selenium.hub.service
 sudo journalctl -u selenium.hub.service -f --no-pager
 ```
 
+#### with docker
+
+```bash
+sudo docker run \
+    --name selenium-hub \
+    --restart=always \
+    --net="host" \
+    -d \
+    selenium/hub:latest	
+```
+
 Links:
 * [grid](https://seleniumhq.github.io/docs/grid.html)
 * [selenium-standalone](https://github.com/vvo/selenium-standalone)
