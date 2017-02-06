@@ -212,9 +212,16 @@ sudo ufw allow proto udp from 192.168.24.0/24 to any port 4444
 ### PC
 
 #### Sample `start.cmd` file
+
+replace `vpn-connection-name` with real one
+
 ```
-set IFNAME=vpn-network-name
-FOR /F "tokens=1-2 delims= " %%a in ('netsh int ip show address "vpn-steelcar.ru" ^|find "IP"') do set IP=%%b
+set VPN_CONNECTION_NAME=vpn-connection-name
+set GRID_HUB_PORT=4444
+set GRID_NODE_PORT=5555
+
+FOR /F "tokens=1-2 delims= " %%a in ('netsh int ip show address "%VPN_CONNECTION_NAME%" ^|find "IP"') do set GRID_NODE_IP=%%b
+FOR /F "tokens=1-4 delims=." %%a in ("%IP%") do set GRID_HUB_IP=%%a.%%b.%%c.1
 
 java ^
 -Dwebdriver.chrome.driver=./bin/chromedriver.exe ^
@@ -224,14 +231,15 @@ java ^
 -jar selenium-server-standalone-3.0.1.jar ^
 -role node ^
 -nodeConfig nodeconfig.json ^
--host %IP%
--hub http://192.168.42.1:4444
+-host %GRID_NODE_IP% ^
+-port 5555 ^
+-hub http://%GRID_HUB_IP%:4444
 ```
 
 #### Sample `nodeconfig.json`
+
 ```json
 {
-  "hub": "http://192.168.42.1:4444",
   "capabilities": [
     {
       "browserName": "firefox",
@@ -255,7 +263,6 @@ java ^
     }
   ],
   "maxSession": 1,
-  "port": 5555,
   "register": true,
   "registerCycle": 5000,
   "proxy": "org.openqa.grid.selenium.proxy.DefaultRemoteProxy",
