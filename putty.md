@@ -12,3 +12,8 @@ add to ~/.bashrc
 export LC_ALL=en_US.utf8
 export NCURSES_NO_UTF8_ACS=1
 ```
+
+### Sources
+
+* https://sanctum.geek.nz/arabesque/putty-configuration/
+* https://thesorcerer.wordpress.com/2015/04/01/how-to-solve-some-graphical-issues-with-putty-utf8-and-ncurses/
