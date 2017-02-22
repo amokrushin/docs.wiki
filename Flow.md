@@ -46,13 +46,13 @@ if (NODE_ENV === 'development') {
 ```json
 {
   "devDependencies": {
+    "babel-plugin-transform-decorators-legacy": "^1.3.4",
     "babel-plugin-flow-runtime": "^0.5.0",
     "babel-plugin-syntax-flow": "^6.18.0",
     "babel-plugin-transform-flow-strip-types": "^6.22.0",
     "babel-preset-flow": "^6.23.0",
     "flow-bin": "^0.39.0",
-    "flow-runtime": "^0.5.0",
-
+    "flow-runtime": "^0.5.0"
   }
 }
 ```
