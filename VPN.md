@@ -14,3 +14,12 @@ ports=500,4500/udp
 ufw app update ipsec-vpn-server
 ufw allow "IPsec VPN Server"
 ```
+
+## OpenVZ troubleshooting
+
+```bash
+nano /etc/default/ufw
+# comment 
+# IPV6=yes
+# IPT_MODULES="nf_conntrack_ftp nf_nat_ftp nf_conntrack_netbios_ns"
+```
