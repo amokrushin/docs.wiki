@@ -8,3 +8,5 @@ location optional_modifier location_match {
 * **`~`**: If a tilde modifier is present, this location will be interpreted as a case-sensitive regular expression match.
 * **`~*`**: If a tilde and asterisk modifier is used, the location block will be interpreted as a case-insensitive regular expression match.
 * **`^~`**: If a carat and tilde modifier is present, and if this block is selected as the best non-regular expression match, regular expression matching will not take place.
+
+Source: [Understanding Nginx Server and Location Block Selection Algorithms](https://www.digitalocean.com/community/tutorials/understanding-nginx-server-and-location-block-selection-algorithms)
