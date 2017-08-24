@@ -1,7 +1,50 @@
+## Install packages
+
+```
+sudo apt-get install -y nano curl
+```
+
+## Add user
+```
+adduser username
+usermod -aG sudo username
+
+su username
+
+mkdir ~/.ssh \
+&& chmod 0700 ~/.ssh \
+&& touch ~/.ssh/authorized_keys \
+&& chmod 0644 ~/.ssh/authorized_keys
+
+nano ~/.ssh/authorized_keys
+```
+
+## Configure SSHD
+```
+sudo nano /etc/ssh/sshd_config
+  set Port <custom port number>
+sudo service ssh reload
+
+# Exit terminal and check that key authentication works
+sudo nano /etc/ssh/sshd_config
+  set PasswordAuthentication no
+  set UsePAM no
+sudo service ssh reload
+```
+
+## Install node.js
+
+https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions
+```
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+sudo apt-get install -y nodejs build-essential
+```
+
 ## GIT
 
 ```
+sudo apt-get install git -y
 git config --global user.name "Anton Mokrushin" \
 && git config --global user.email "anton@mokr.org" \
-&& git config --global credential.helper store
+&& git config --global credential.helper 'store --file ~/.git-credentials'
 ```
