@@ -23,6 +23,27 @@ mkdir ~/.ssh \
 nano ~/.ssh/authorized_keys
 ```
 
+## Bash aliases
+```
+export NCURSES_NO_UTF8_ACS=1
+export LC_ALL=en_US.utf8
+
+alias yi='yarn add'
+alias yr='yarn remove'
+alias yu='yarn upgrade'
+alias yui='yarn upgrade-interactive'
+alias dc='docker-compose'
+
+alias gs='git status'
+alias gd='git diff'
+alias gcm='git commit -m'
+alias gcam='git commit -am'
+alias gco='git checkout'
+alias ga='git add'
+
+export EDITOR=nano
+```
+
 ## Configure SSHD
 ```
 sudo nano /etc/ssh/sshd_config
