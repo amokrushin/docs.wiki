@@ -1,2 +1,15 @@
 Copy files from remote host
-`scp -r -i [KEY_PATH] -P [PORT] [USER]@[HOST]:[SOURCE_PATH] [DEST_PATH]`
+
+```
+scp -r -i [KEY_PATH] -P [PORT] [USER]@[HOST]:[SOURCE_PATH] [DEST_PATH]
+```
+
+To copy all from Local Location to Remote Location (Upload)
+```
+scp -r [LOCAL_SOURCE_DIR] username@hostname:[REMOTE_DESTINATION_DIR]
+```
+
+To copy all from Remote Location to Local Location (Download)
+```
+scp -r username@hostname:[REMOTE_SOURCE_DIR] [LOCAL_DESTINATION_DIR]
+```
