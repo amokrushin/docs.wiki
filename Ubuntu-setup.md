@@ -76,3 +76,11 @@ git config --global user.name "Anton Mokrushin" \
 && git config --global user.email "anton@mokr.org" \
 && git config --global credential.helper 'store --file ~/.git-credentials'
 ```
+
+# Docker
+
+https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/
+
+https://docs.docker.com/compose/install/
+
+https://docs.docker.com/engine/userguide/storagedriver/overlayfs-driver/#configure-docker-with-the-overlay-or-overlay2-storage-driver
