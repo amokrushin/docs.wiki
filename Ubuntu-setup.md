@@ -1,3 +1,7 @@
+```
+apt-get update && apt-get dist-upgrade -y
+```
+
 ## Install packages
 
 ```
@@ -25,11 +29,14 @@ sudo nano /etc/ssh/sshd_config
   set Port <custom port number>
 sudo service ssh reload
 
-# Exit terminal and check that key authentication works
+# exit terminal and check that key authentication works
 sudo nano /etc/ssh/sshd_config
   set PasswordAuthentication no
   set UsePAM no
 sudo service ssh reload
+
+# change the root password
+sudo passwd
 ```
 
 ## Install node.js
