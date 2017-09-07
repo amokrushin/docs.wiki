@@ -18,4 +18,4 @@ Fix WARNING: UNPROTECTED PRIVATE KEY FILE!
 
 ```
 chmod 600 ~/private.key
-``
+```
