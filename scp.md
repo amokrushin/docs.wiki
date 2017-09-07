@@ -13,3 +13,9 @@ To copy all from Remote Location to Local Location (Download)
 ```
 scp -r username@hostname:[REMOTE_SOURCE_DIR] [LOCAL_DESTINATION_DIR]
 ```
+
+Fix WARNING: UNPROTECTED PRIVATE KEY FILE!
+
+```
+chmod 600 ~/private.key
+``
