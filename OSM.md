@@ -2,6 +2,11 @@
 
 https://www.digitalocean.com/community/tutorials/how-to-set-up-an-osrm-server-on-ubuntu-14-04
 
+```
+wget http://data.gis-lab.info/osm_dump/dump/latest/RU.osm.pbf
+dc run --rm osrm osrm-extract -p /opt/car.lua /data/RU.osm.pbf
+dc run --rm osrm osrm-contract /data/RU.osrm
+```
 
 # Overpass
 
