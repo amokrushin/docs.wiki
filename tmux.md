@@ -9,6 +9,9 @@ tmux kill-server
 
 # Reload config
 tmux source-file ~/.tmux.conf
+
+# A list of all command keys is accessible with:
+Ctrl-b ?
 ```
 
 ### Config `~/.tmux.conf`
