@@ -1,5 +1,9 @@
 ### CMD
 
+https://habrahabr.ru/post/126996/
+
+https://habrahabr.ru/post/327630/
+
 ```
 tmux kill-server
 
