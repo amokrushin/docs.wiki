@@ -88,3 +88,28 @@ https://docs.docker.com/engine/userguide/storagedriver/overlayfs-driver/#configu
 ```
 usermod -aG docker <username>
 ```
+
+## Config
+
+### ulimit
+
+https://stackoverflow.com/questions/39506149/ubuntu-16-04-systemd-redis-issues-with-ulimit
+
+`/etc/security/limits.conf` append
+
+```
+*                soft    nproc           100000
+*                hard    nproc           100000
+root             soft    nproc           100000
+root             hard    nproc           100000
+*                soft    nofile          100000
+*                hard    nofile          100000
+root             soft    nofile          100000
+root             hard    nofile          100000
+```
+
+`/etc/pam.d/common-session` and `/etc/pam.d/common-session-noninteractive` append
+
+```
+session required pam_limits.so
+```
