@@ -17,3 +17,14 @@ Julio	César
 César	de
 de	León
 ```
+
+### Array to table `index`, `value`
+
+```
+SELECT ordinality id, node_id FROM unnest(array[111,222,333]) WITH ORDINALITY node_id;
+
+id	node_id
+1	111
+2	222
+3	333
+```
