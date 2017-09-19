@@ -28,3 +28,10 @@ id	node_id
 2	222
 3	333
 ```
+
+#### INSERT example
+
+```
+INSERT INTO route_nodes 
+SELECT ordinality id, node_id FROM unnest(array[4178701419,4178701417,4178701415,4178701414,4178701416,4178701418]) WITH ORDINALITY node_id;
+```
