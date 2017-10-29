@@ -12,10 +12,10 @@ LETSENCRYPT_EMAIL=anton@mokr.org
 ```
 # https://certbot.eff.org/#ubuntuxenial-other
 sudo apt-get update \
-sudo apt-get install software-properties-common \
-sudo add-apt-repository ppa:certbot/certbot \
-sudo apt-get update \
-sudo apt-get install certbot
+&& sudo apt-get install software-properties-common \
+&& sudo add-apt-repository ppa:certbot/certbot \
+&& sudo apt-get update \
+&& sudo apt-get install certbot
 
 sudo vhost add -h ns392890.ip-176-31-104.eu -p 5000
 ```
