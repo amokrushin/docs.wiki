@@ -52,6 +52,7 @@ sudo service ssh reload
 
 # exit terminal and check that key authentication works
 sudo nano /etc/ssh/sshd_config
+  set PermitRootLogin no
   set PasswordAuthentication no
   set UsePAM no
 sudo service ssh reload
