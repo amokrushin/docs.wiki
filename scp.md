@@ -19,3 +19,10 @@ Fix WARNING: UNPROTECTED PRIVATE KEY FILE!
 ```
 chmod 600 ~/private.key
 ```
+
+[Tar dir](https://unix.stackexchange.com/a/197137)
+
+```
+tar -cf [FILE_NAME].tar [DIR]
+tar -xf [FILE_NAME].tar -C [DIR]
+```
