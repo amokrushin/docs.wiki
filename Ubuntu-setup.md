@@ -115,3 +115,11 @@ root             hard    nofile          100000
 ```
 session required pam_limits.so
 ```
+
+## Troubleshooting
+
+> sudo: unable to resolve host ...
+
+```bash
+echo $(hostname -I | cut -d\  -f1) $(hostname) | sudo tee -a /etc/hosts
+```
